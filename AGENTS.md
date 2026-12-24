@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- AI calls live in `src/lib/*.server.ts` and go through `runModel` in `src/lib/ai.server.ts`; server functions and API routes stay thin wrappers, so the website and the phone app share one implementation.
+- Every AI feature has a non-AI fallback (rule baseline, calculators, built-in tips) and reports the failure reason to the screen: the brief requires a limited mode when AI is unavailable.
+- Fraud risk shown to the user is the higher of the rule baseline (`src/lib/fraud-rules.ts`) and the AI's level: AI may raise risk, never lower it.
+- All screen text comes from `src/lib/i18n.ts` (English, Hindi, Kannada); add a key in all three languages rather than hard-coding text.
+- Budget numbers and learning progress are session-only by the user's choice (no sign-in); only language, level, theme and senior mode are kept in browser storage.

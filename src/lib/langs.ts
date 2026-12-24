@@ -1,0 +1,9 @@
+export const LANGS = ["en", "hi", "kn"] as const;
+export type Lang = (typeof LANGS)[number];
+export const LANG_NAMES: Record<Lang, string> = { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ" };
+export const LANG_FULL: Record<Lang, string> = { en: "English", hi: "Hindi", kn: "Kannada" };
+export const SPEECH_CODES: Record<Lang, string> = { en: "en-IN", hi: "hi-IN", kn: "kn-IN" };
+export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
+export type Level = (typeof LEVELS)[number];
+export const KINDS = ["sms", "whatsapp", "url", "payment"] as const;
+export type Kind = (typeof KINDS)[number];
