@@ -44,7 +44,7 @@ function Field({ id, label, value, onChange }: { id: string; label: string; valu
   );
 }
 
-function Stat({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" }) {
+function Stat({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" | undefined }) {
   const color = tone === "bad" ? "text-risk-high" : tone === "good" ? "text-risk-low" : "";
   return (
     <div className="rounded-xl border bg-card p-4">
